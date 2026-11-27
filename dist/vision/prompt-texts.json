@@ -1,0 +1,126 @@
+{
+  "categories": {
+    "pothole": [
+      "a close-up photo of a pothole in the asphalt road",
+      "a damaged road with a hole in the pavement",
+      "an uneven street with cracked asphalt and a deep pothole",
+      "a water-filled pothole on a paved street",
+      "broken road surface with a jagged hole"
+    ],
+    "streetlight": [
+      "a street light on a tall pole beside a road",
+      "a street lamp on a pole seen from below against the sky",
+      "a public streetlight on the sidewalk",
+      "a lamppost lighting the street at night",
+      "a broken streetlight fixture on a metal pole"
+    ],
+    "dumping": [
+      "a pile of garbage and plastic trash bags dumped on the side of a street",
+      "illegally dumped rubbish and litter",
+      "abandoned furniture and bulky waste on the sidewalk",
+      "a pile of trash and discarded junk on the ground",
+      "garbage littering the roadside"
+    ],
+    "drain": [
+      "a storm drain grate in the street",
+      "a clogged storm drain covered with leaves and debris",
+      "standing water pooling at a curbside storm drain",
+      "a flooded street with water over the curb",
+      "a metal storm sewer grate in the pavement"
+    ],
+    "other": [
+      "a photograph of a person or a group of people",
+      "a photo of a pet dog or a cat",
+      "a forest with trees and green grass",
+      "a photograph of food or a meal",
+      "a room inside a house",
+      "a close-up photograph of a flower",
+      "an ordinary building facade",
+      "a parked car on a normal road",
+      "a photograph of a document or computer screen",
+      "a landscape with a blue sky",
+      "an object on a tabletop",
+      "a selfie or portrait of a face",
+      "a photo of a clear ordinary street with intact asphalt",
+      "a public park bench",
+      "a wall with graffiti",
+      "a photograph of a vehicle",
+      "a bathroom or kitchen sink",
+      "a ceiling light inside a room",
+      "a neat row of household garbage cans",
+      "a painting or drawing",
+      "a photograph of birds or wildlife"
+    ]
+  },
+  "observations": {
+    "pothole": [
+      [
+        "Water appears to have collected in the damaged pavement.",
+        [
+          "a pothole filled with standing water reflecting the sky",
+          "a puddle of water inside a pothole in the asphalt"
+        ]
+      ],
+      [
+        "The pavement around the damaged area appears cracked.",
+        [
+          "cracks radiating from a pothole in broken dry asphalt",
+          "a broken asphalt road surface with visible branching cracks around a hole"
+        ]
+      ],
+      [
+        "",
+        [
+          "a generic pothole in a street with no other visible details",
+          "a plain dry hole in a paved road"
+        ]
+      ]
+    ],
+    "dumping": [
+      [
+        "Bulky discarded items appear to be present.",
+        [
+          "old furniture, a sofa, or a mattress dumped on the sidewalk",
+          "a pile of discarded furniture in the street"
+        ]
+      ],
+      [
+        "The photo appears to show discarded bags.",
+        [
+          "a pile of plastic garbage bags on the roadside",
+          "black and white rubbish bags piled on a street"
+        ]
+      ],
+      [
+        "",
+        [
+          "mixed unidentifiable litter scattered on the ground",
+          "loose trash on a roadside"
+        ]
+      ]
+    ],
+    "drain": [
+      [
+        "Water appears to be pooling near the curb.",
+        [
+          "a flooded curbside storm drain with a large puddle of standing water",
+          "a street curb and gutter submerged in water"
+        ]
+      ],
+      [
+        "Leaves or debris appear to cover the drain opening.",
+        [
+          "a dry storm drain grate completely covered by fallen leaves and debris",
+          "leaves and sticks blocking a storm sewer grate on the street"
+        ]
+      ],
+      [
+        "",
+        [
+          "a clean visible storm drain grate with no standing water or debris",
+          "a metal storm drain opening in a street"
+        ]
+      ]
+    ]
+  }
+}

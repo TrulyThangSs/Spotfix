@@ -1,0 +1,10 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {"idx": 0, "version": "6", "when": 1795392000000, "tag": "0000_community_forum", "breakpoints": true},
+    {"idx": 1, "version": "6", "when": 1795392000001, "tag": "0001_social_connections", "breakpoints": true},
+    {"idx": 2, "version": "6", "when": 1795392000002, "tag": "0002_social_app_settings", "breakpoints": true},
+    {"idx": 3, "version": "6", "when": 1795392000003, "tag": "0003_site_access", "breakpoints": true}
+  ]
+}

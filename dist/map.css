@@ -1,0 +1,20 @@
+#map { position:absolute; inset:0; background:#e3e7de; }
+#map.leaflet-container { font:inherit; background:#e3e7de; touch-action:none; }
+#map.picking,#map.picking .leaflet-grab,.picking .leaflet-interactive { cursor:crosshair; }
+#map .leaflet-control-attribution { background:#fafbf8e8; color:#64666b; font:400 .7rem/1.4 var(--sans,Arial,sans-serif); padding:2px 7px; }
+#map .leaflet-control-attribution a { color:#505368; text-decoration:underline; }
+#map .leaflet-control-zoom { margin:0 0 26px 24px; border:1px solid #d1d1ca; border-radius:9px; box-shadow:0 2px 14px #28282a11; overflow:hidden; }
+#map .leaflet-control-zoom>a { background:#fcfcf9; color:#3a393d; width:33px; height:32px; line-height:31px; font-size:20px; font-weight:500; }
+.map-label-anchor { pointer-events:none; }
+.base-label { position:absolute; display:block; transform:translate(-50%,-50%) rotate(var(--label-angle)); color:#676e65; font:400 11px/1 var(--sans,Arial,sans-serif); white-space:nowrap; text-shadow:0 1px 2px #f6f7f1,0 -1px 1px #f6f7f1; pointer-events:none; }
+.base-label.district { font-family:var(--mono,monospace); font-size:12px; letter-spacing:.15em; color:#72776c; }
+.base-label.river { font-size:14px; color:#597e83; font-style:italic; }
+.issue-map-pin { background:none; border:0; }
+.issue-map-pin span { position:absolute; left:1px; top:1px; display:grid; place-items:center; width:29px; height:29px; background:#6e44cb; border:2px solid #fff; border-radius:50% 50% 50% 5px; transform:rotate(-45deg); box-shadow:-2px 3px 8px #32274545; }
+.issue-map-pin i { width:9px; height:9px; border-radius:50%; background:white; }
+.leaflet-marker-icon.issue-map-pin:focus-visible { outline:3px solid #805cf0; outline-offset:5px; }
+@media(max-width:759px) {
+  #map .leaflet-control-zoom { margin:0 13px 10px 0; position:fixed; top:65px; right:0; bottom:auto; }
+  #map .leaflet-control-zoom>a { width:30px; height:30px; line-height:29px; }
+  #map .leaflet-control-attribution { position:fixed; top:143px; right:0; bottom:auto; font-size:.65rem; }
+}

@@ -1,0 +1,47 @@
+.settings-page main { width:min(90%, 1100px); margin:0 auto; padding:clamp(2rem,5vw,4.5rem) 0 4rem; }
+.settings-page h1 { margin:0 0 .7rem; font-size:clamp(2.65rem,5.6vw,5.2rem); letter-spacing:-.07em; font-weight:600; line-height:1; }
+.settings-page h1 span { color:var(--purple); }
+.settings-intro { max-width:58ch; color:#534e59; font-size:clamp(1rem,1.6vw,1.15rem); margin:0 0 1.7rem; }
+#settings-status:empty { display:none; }
+#settings-status, .settings-alert { font-size:.97rem; background:#eee9f8; color:#4e3867; border-radius:10px; padding:.7rem .9rem; margin:0 0 1rem; }
+.connections-layout { display:grid; grid-template-columns:minmax(165px,.65fr) minmax(0,2fr); align-items:start; gap:clamp(1rem,3.5vw,2.7rem); }
+.service-menu { display:grid; gap:.35rem; }
+.service-menu button { display:flex; flex-direction:column; align-items:flex-start; width:100%; padding:.75rem 1rem; text-align:left; border:1px solid transparent; background:transparent; color:var(--ink); border-radius:12px; font-weight:610; }
+.service-menu button[aria-pressed="true"] { background:#eee8f7; border-color:#d9cce8; color:#503779; }
+.service-menu button:hover { background:#edeae9; }
+.service-menu small { font-weight:440; color:#61576b; font-size:.82rem; }
+.settings-card { min-width:0; background:#fff; border:1px solid var(--line); padding:clamp(1rem,3vw,2.2rem); border-radius:20px; }
+.settings-title { font-size:clamp(1.65rem,3vw,2.5rem); line-height:1.1; letter-spacing:-.05em; margin:0 0 .5rem; }
+.settings-card p { margin:.25rem 0 .8rem; color:#534e59; }
+.settings-card .account-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0; }
+.settings-card details { margin:.9rem 0 0; padding-top:.95rem; border-top:1px solid var(--line); }
+.settings-card summary { padding:.3rem 0; font-weight:615; cursor:pointer; }
+.settings-card form { margin:1rem 0 .2rem; }
+.credential-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; }
+.credential-grid label, .callback-label { display:block; color:#3e3845; font-size:.92rem; font-weight:570; }
+.credential-grid label small { color:var(--muted); font-weight:430; }
+.credential-grid label.clear-field { display:flex; align-items:center; gap:.3rem; margin-top:.3rem; font-weight:440; font-size:.86rem; }
+.settings-card input[type=text], .settings-card input[type=password] { width:100%; margin-top:.25rem; min-height:44px; padding:.5rem .7rem; border:1px solid #c7c2cc; border-radius:9px; background:white; color:var(--ink); }
+.settings-card .pilot-check { grid-column:1 / -1; display:flex; gap:.6rem; align-items:baseline; font-weight:500; }
+.pilot-check input { accent-color:var(--purple-dark); }
+.settings-card a.inline-link, .quiet-action { color:#57388c; text-underline-offset:.2rem; }
+.quiet-action { padding:.35rem .25rem; background:none; border:0; font-weight:510; text-decoration:underline; }
+.settings-card .quiet-action.danger { color:#84414c; }
+.settings-card .form-actions { display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; margin-top:1rem; }
+.settings-card .job-note { color:#5d5365; font-size:.88rem; }
+.callback { display:flex; align-items:stretch; gap:.45rem; margin:.25rem 0 .95rem; }
+.callback input[type=text] { margin:0; font:400 .8rem/1.4 var(--mono); min-width:0; }
+.callback .btn { min-height:40px; }
+.settings-card .form-error { color:#873943; margin:.65rem 0 0; }
+.settings-card .form-error:empty { display:none; }
+.settings-actions-disabled { color:#665f6d; }
+@media(max-width:680px) {
+  .connections-layout { grid-template-columns:1fr; }
+  .service-menu { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .service-menu button { border-color:var(--line); padding:.5rem .7rem; }
+}
+@media(max-width:460px) {
+  .credential-grid { grid-template-columns:1fr; }
+  .settings-page main { width:92%; }
+  .callback .btn { padding:.55rem .72rem; }
+}

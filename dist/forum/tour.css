@@ -1,0 +1,30 @@
+.ft-dialog { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; margin: 0; padding: 0; overflow: hidden; background: transparent; color: var(--ink); }
+.ft-dialog::backdrop { background: transparent; }
+.ft-dialog.ft-unanchored { background: #211b2b80; }
+.ft-ring { position: fixed; border: 2px solid #d4b7ff; border-radius: 11px; box-shadow: 0 0 0 150vmax #201a2bb9, 0 0 0 4px #a88cca91; pointer-events: none; }
+.ft-pop { position: fixed; top: 18%; left: max(12px,calc(50vw - 176px)); width: min(356px,calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 1.12rem 1.28rem; border: 1px solid #dbd3e1; border-radius: 19px; background: #fffefb; box-shadow: 0 11px 52px #25172f40; }
+.ft-top, .ft-controls { display: flex; align-items: center; }
+.ft-top { justify-content: space-between; gap: .7rem; }
+.ft-top .f-close { width: 32px; height: 32px; }
+.ft-label { display: inline-flex; align-items: center; gap: .48rem; color: #5f398b; font-weight: 600; font-size: .9rem; }
+.ft-count { font: 400 .76rem/1.4 var(--mono); color: #665b6e; margin: .8rem 0 .35rem; }
+.ft-step h2 { font-size: 1.7rem; line-height: 1.09; letter-spacing: -.055em; margin: 0; }
+#ft-copy { font-size: 1rem; line-height: 1.45; margin: .58rem 0 1.08rem; color: #504956; }
+.ft-controls { gap: .42rem; }
+.ft-controls .btn { min-height: 40px; padding: .55rem .85rem; }
+.ft-skip { margin-right: auto; min-height: 40px; padding: .3rem .12rem; color: #62586d; font-size: .86rem; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; }
+@media (prefers-reduced-motion:no-preference) { .ft-ring { transition: top .15s ease-out,left .15s ease-out,width .15s ease-out,height .15s ease-out; } }
+
+/* The guide stages the actual forms in an inert panel, leaving the live workspace intact. */
+.ft-dialog { overscroll-behavior: contain; }
+.ft-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px calc(min(356px,37vw) + 3.3vw) 16px 3.3vw; pointer-events: none; background: #251d303d; }
+.ft-stage:empty { display: none; }
+.ft-stage .ft-preview { position: relative; display: block; margin: 0; width: min(100%,800px); max-height: 100%; scrollbar-width: thin; scroll-behavior: auto; }
+.ft-dialog .ft-controls { flex-wrap: wrap; }
+.ft-dialog .ft-pop { overscroll-behavior: contain; }
+@media (max-width: 760px) {
+  .ft-stage { padding: 10px 12px calc(var(--ft-card-height,240px) + 27px); }
+  .ft-stage .ft-preview { width: min(100%,490px); }
+  .ft-stage .nb-upload { min-height: 125px; max-height: 28dvh; aspect-ratio: 1.6; }
+  .ft-dialog .ft-pop { max-height: min(calc(100dvh - 24px),max(47dvh,200px)); }
+}

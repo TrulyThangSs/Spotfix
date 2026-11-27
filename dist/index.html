@@ -1,0 +1,197 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f9f6"><meta name="description" content="Spotfix helps you photo-report neighborhood issues, pin their location, and prepare a maintenance request for your city.">
+<meta property="og:site_name" content="Spotfix"><meta property="og:title" content="Spotfix — Civic issue reporter">
+<title>Spotfix — Civic issue reporter</title><link rel="icon" type="image/svg+xml" href="/assets/mark.svg"><link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/field/guide.css"><script src="/entry/landing-links.js"></script><script type="module" src="/landing.js"></script></head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div id="landing">
+  <header class="site-head">
+    <div class="land-frame head-inner">
+      <a class="brand" href="#" aria-label="Spotfix home">
+        <img class="brand-mark" src="/assets/mark.svg" width="36" height="36" alt="">
+        <span class="brand-name">Spotfix</span>
+      </a>
+      <nav aria-label="Main navigation" class="head-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#issue-guide">Issue guide</a>
+        <a href="/forum/">Forum</a>
+        <a href="/reporter/#drafts">My drafts</a>
+        <button class="nav-signout" type="button" data-session-signout hidden>Sign out</button>
+      </nav>
+      <div class="head-actions">
+        <a class="btn head-launch" href="/reporter/"><i data-icon="focus"></i>Open reporter</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="#how-it-works">How it works</a>
+      <a href="#issue-guide">Issue guide</a>
+      <a href="/forum/">Forum</a>
+      <a href="/reporter/#drafts">My drafts</a>
+      <a href="/reporter/">Open reporter <i data-icon="focus"></i></a>
+      <button class="nav-signout" type="button" data-session-signout hidden>Sign out</button>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="landing-hero" aria-labelledby="hero-title">
+      <div class="land-frame hero-intro">
+        <div class="hero-title-block">
+          <p class="hero-kicker"><span class="kicker-glyph" aria-hidden="true"></span>CIVIC ISSUE REPORTER</p>
+          <h1 id="hero-title">Spot an issue.<br><span>Send a report.</span></h1>
+        </div>
+        <div class="hero-right">
+          <p>Turn a photo of a neighborhood issue into a city-ready report, complete with a location and a clear description.</p>
+          <div class="hero-specs" aria-label="Report features"><span><i data-icon="scan"></i>On-device AI</span><span><i data-icon="pin"></i>GPS location</span></div>
+        </div>
+      </div>
+
+      <section class="ribbon-stage field-stage" id="field-stage" data-view="ribbon" aria-label="Explore the four report cards">
+        <div id="ribbon-art" class="ribbon-art" role="img" aria-label="A twisting ribbon of violet, mint, coral, and blue report cards"></div>
+        <div class="stage-picks" aria-label="Reporting steps" role="group" hidden>
+          <p class="stage-hint"><i data-icon="layers"></i> Select a card to explore</p>
+          <a class="field-pick" data-card="capture" href="#card/capture" aria-label="Explore the Capture card">
+            <span class="pick-plate"><span class="plate-print"><i data-icon="camera"></i></span><span class="plate-label">Capture</span></span>
+          </a>
+          <a class="field-pick" data-card="classify" href="#card/classify" aria-label="Explore the Classify card">
+            <span class="pick-plate"><span class="plate-print"><i data-icon="scan"></i></span><span class="plate-label">Classify</span></span>
+          </a>
+          <a class="field-pick" data-card="locate" href="#card/locate" aria-label="Explore the Locate card">
+            <span class="pick-plate"><span class="plate-print"><i data-icon="pin"></i></span><span class="plate-label">Locate</span></span>
+          </a>
+          <a class="field-pick" data-card="send" href="#card/send" aria-label="Explore the Send card">
+            <span class="pick-plate"><span class="plate-print"><i data-icon="paperplane"></i></span><span class="plate-label">Send</span></span>
+          </a>
+        </div>
+
+        <div class="field-detail" hidden>
+          <a class="cards-close" href="#cards"><i data-icon="layers"></i> All cards</a>
+          <div class="field-focus">
+            <div class="sample-plate" role="img" aria-label="Sample report preview">
+              <div class="sample-glass">
+                <div class="sample-scene scene-photo" data-scene="capture" hidden>
+                  <img src="/assets/photos/pothole.webp" alt="" decoding="async" loading="lazy" width="960" height="600">
+                  <span class="photo-sights"></span><span class="scene-tag"><i data-icon="camera"></i> Example photo</span>
+                </div>
+                <div class="sample-scene scene-classify" data-scene="classify" hidden>
+                  <img src="/assets/photos/pothole.webp" alt="" decoding="async" loading="lazy" width="960" height="600">
+                  <span class="classify-frame"></span><span class="scan-beam"></span><span class="scene-tag"><i data-icon="scan"></i> Pothole</span>
+                </div>
+                <div class="sample-scene scene-locate" data-scene="locate" hidden>
+                  <img src="/assets/map/downtown-card.webp" alt="" decoding="async" loading="lazy" width="720" height="480">
+                  <span class="pin-range"></span><span class="sample-pin"><i data-icon="pin"></i></span>
+                  <span class="scene-tag"><i data-icon="locate"></i> Illustrative pin</span>
+                </div>
+                <div class="sample-scene scene-send" data-scene="send" hidden>
+                  <div class="sample-ticket"><span class="ticket-mark"><i data-icon="file"></i> 311 request</span><strong>Road surface repair</strong><span class="ticket-line">Please inspect the damaged pavement.</span><span class="ticket-place"><i data-icon="pin"></i> Downtown Jacksonville</span></div>
+                </div>
+                <canvas class="field-wipe" width="26" height="17" hidden></canvas>
+              </div>
+            </div>
+            <div class="field-copy">
+              <div class="field-wording">
+                <p class="field-index"><span class="chapter-swatch"></span><span id="chapter-index"></span></p>
+                <h2 id="chapter-title" tabindex="-1"></h2>
+                <p id="chapter-description" class="chapter-description"></p>
+                <a class="chapter-action" id="chapter-action" href="/reporter/"><span></span></a>
+              </div>
+              <nav class="chapter-rail" aria-label="Explore reporting steps">
+                <a data-card="capture" href="#card/capture">Capture</a>
+                <a data-card="classify" href="#card/classify">Classify</a>
+                <a data-card="locate" href="#card/locate">Locate</a>
+                <a data-card="send" href="#card/send">Send</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <span class="stage-type" aria-hidden="true"></span>
+      </section>
+
+      <div class="hero-action-zone land-frame">
+        <a class="issue-count" href="#issue-guide"><span class="issue-swatch" aria-hidden="true"><b></b><b></b><b></b><b></b></span>4 issue types</a>
+        <div class="hero-actions">
+          <a class="btn primary" href="/reporter/"><i data-icon="camera"></i>Start a report</a>
+          <a class="btn light" href="/reporter/#demo/pothole"><i data-icon="play-circle"></i>Try the demo</a>
+        </div>
+        <button type="button" id="motion-toggle" class="motion-toggle" aria-label="Pause animation" aria-pressed="false">
+          <span class="motion-icon" aria-hidden="true"><span></span><span></span></span><span class="motion-text">Pause motion</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="how-section land-frame" aria-labelledby="how-heading">
+      <div class="section-title">
+        <div><p class="section-kicker">How it works</p><h2 id="how-heading">From camera to city<span>.</span></h2></div>
+        <p>From a photo on your phone to a ticket you can send.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-item">
+          <span class="step-icon step-photo"><i data-icon="camera"></i></span>
+          <h3>Photograph the issue.</h3>
+          <p>Take a photo or choose one from your phone. Vision AI suggests what needs attention.</p>
+        </article>
+        <article class="step-item">
+          <span class="step-icon step-pin"><i data-icon="locate"></i></span>
+          <h3>Pin the spot.</h3>
+          <p>Use your location or enter an address. Check the spot so a maintenance crew can find it.</p>
+        </article>
+        <article class="step-item">
+          <span class="step-icon step-send"><i data-icon="paperplane"></i></span>
+          <h3>Send your report.</h3>
+          <p>Review the draft, make it yours, and open your email or the city’s service form.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="issue-guide" class="guide-section land-frame" aria-labelledby="guide-heading">
+      <div class="section-title">
+        <div><p class="section-kicker">Issue guide</p><h2 id="guide-heading">Out on the block<span>.</span></h2></div>
+        <p>Open an example to see what a finished report looks like.</p>
+      </div>
+      <div class="guide-grid" id="guide-grid">
+        <a class="guide-card" href="/reporter/#demo/pothole" aria-label="Explore the pothole example">
+          <div class="guide-photo"><img src="/assets/photos/pothole.webp" loading="lazy" width="960" height="600" alt="A jagged pothole filled with muddy water on a paved road"></div>
+          <div class="guide-footer"><div class="guide-name"><span class="icon-chip" style="background:#e4dafb;color:#5b3899"><i data-icon="road"></i></span><h3>Potholes</h3></div><span class="link-hint">Demo</span></div>
+        </a>
+        <a class="guide-card" href="/reporter/#demo/streetlight" aria-label="Explore the streetlight example">
+          <div class="guide-photo"><img src="/assets/photos/streetlight.webp" loading="lazy" width="912" height="570" alt="A pole-mounted light with a wire guard around its uncovered lamp"></div>
+          <div class="guide-footer"><div class="guide-name"><span class="icon-chip" style="background:#dce5fb;color:#3c5b9a"><i data-icon="light"></i></span><h3>Streetlights</h3></div><span class="link-hint">Demo</span></div>
+        </a>
+        <a class="guide-card" href="/reporter/#demo/dumping" aria-label="Explore the illegal dumping example">
+          <div class="guide-photo"><img src="/assets/photos/dumping.webp" loading="lazy" width="960" height="600" alt="Furniture, boards, and bags piled beside a brick wall"></div>
+          <div class="guide-footer"><div class="guide-name"><span class="icon-chip" style="background:#ffdacc;color:#884d38"><i data-icon="waste"></i></span><h3>Illegal dumping</h3></div><span class="link-hint">Demo</span></div>
+        </a>
+        <a class="guide-card" href="/reporter/#demo/drain" aria-label="Explore the storm drain example">
+          <div class="guide-photo"><img src="/assets/photos/drain.webp" loading="lazy" width="744" height="465" alt="Plastic containers and debris against a storm drain in pooled water"></div>
+          <div class="guide-footer"><div class="guide-name"><span class="icon-chip" style="background:#cfe9de;color:#38695b"><i data-icon="drain"></i></span><h3>Storm drains</h3></div><span class="link-hint">Demo</span></div>
+        </a>
+      </div>
+    </section>
+    <section class="forum-invite land-frame" aria-labelledby="forum-invite-title">
+      <div class="forum-invite-art" aria-hidden="true">
+        <img src="/forum/assets/block-walk.webp" alt="" width="840" height="1050" loading="lazy" decoding="async">
+        <img src="/assets/photos/streetlight.webp" alt="" width="912" height="570" loading="lazy" decoding="async">
+      </div>
+      <div class="forum-invite-copy">
+        <p class="section-kicker">Community forum</p>
+        <h2 id="forum-invite-title">Neighborhood board<span>.</span></h2>
+        <p>Post a photo from your block, follow the conversation, and save updates you want to check on.</p>
+        <a class="btn dark" href="/forum/">Open the forum</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="land-foot">
+    <div class="land-frame foot-inner">
+      <a class="brand foot-brand" href="#" aria-label="Spotfix home"><img class="brand-mark" src="/assets/mark.svg" width="28" height="28" alt=""><span class="brand-name">Spotfix</span></a>
+      <nav aria-label="Site information">
+        <button type="button" data-dialog="privacy">Privacy</button>
+        <button type="button" data-dialog="credits">Credits</button>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<dialog id="info-dialog" class="info-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button class="icon-btn" id="dialog-close" aria-label="Close dialog"><i data-icon="x"></i></button></div><div id="dialog-content"></div></dialog>
+</body></html>

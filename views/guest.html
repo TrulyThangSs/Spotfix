@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f3">
+  <meta name="referrer" content="same-origin">
+  <meta name="robots" content="noindex">
+  <title>Guest preview · Spotfix</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/entry/guest.css">
+  <script type="module" src="/entry/guest.js"></script>
+</head>
+<body>
+  <div id="guest-status" class="guest-status" role="status" aria-live="polite">
+    <img src="/assets/mark.svg" width="36" height="36" alt="Spotfix">
+    <p id="status-message">Opening guest preview…</p>
+    <button type="button" class="primary" id="retry-session" hidden>Try again</button>
+  </div>
+  <noscript><p class="no-script">Enable JavaScript to open the guest preview.</p></noscript>
+  <div id="guest-app" hidden>
+    <a class="skip" href="#guest-main">Skip to content</a>
+    <header class="site-bar">
+      <div class="bar-inner">
+        <a class="brand" href="/" aria-label="Return to the Spotfix landing page">
+          <img src="/assets/mark.svg" alt="" width="34" height="34">
+          <span>Spotfix</span>
+        </a>
+        <div class="access-controls">
+          <a id="member-link" class="primary" href="/welcome/?upgrade=1">Sign in with Google</a>
+          <button type="button" id="exit-guest" class="exit">Exit guest mode</button>
+        </div>
+      </div>
+    </header>
+    <main class="page-frame" id="guest-main" tabindex="-1">
+      <p class="access-label">Guest preview</p>
+      <div id="view-heading"></div>
+      <p id="protected-context" class="protected" hidden></p>
+      <nav class="view-nav" aria-label="Guest sections">
+        <a class="view-tab" href="#examples/board" id="board-tab">Photo board</a>
+        <a class="view-tab" href="#examples/report/pothole" id="report-tab">Sample reports</a>
+      </nav>
+      <section id="view-content"></section>
+      <p class="action-status" id="action-status" role="alert" hidden></p>
+    </main>
+    <footer class="page-foot">
+      <div class="page-frame"><a href="/assets/photos/credits.json" target="_blank" rel="noopener">Field photo credits</a></div>
+    </footer>
+  </div>
+</body>
+</html>

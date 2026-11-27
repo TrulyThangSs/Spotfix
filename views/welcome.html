@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f3">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Choose Google sign-in or guest access and get to know Spotfix.">
+  <title>Welcome · Spotfix</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/entry/entry.css">
+  <link rel="stylesheet" href="/forum/tour.css">
+  <script type="module" src="/entry/welcome.js"></script>
+</head>
+<body>
+  <header class="entry-header">
+    <div class="entry-header-inner">
+      <a class="entry-brand" href="/" aria-label="Return to the Spotfix landing page">
+        <img src="/assets/mark.svg" width="34" height="34" alt="">
+        <span>Spotfix</span>
+      </a>
+      <div id="entry-progress" class="entry-progress" hidden>
+        <span id="step-count">Step 1 of 3</span>
+        <span class="progress-marks" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+  </header>
+  <main class="entry-main">
+    <div class="entry-copy">
+      <section id="loading-panel" class="entry-panel" aria-labelledby="loading-heading">
+        <p class="entry-kicker">Getting started</p>
+        <h1 id="loading-heading">Welcome to <em>Spotfix.</em></h1>
+        <p id="loading-note" class="entry-description" role="status">Checking your access…</p>
+        <button id="retry-access" type="button" class="action secondary" hidden>Try again</button>
+        <noscript><p>Enable JavaScript to choose an account and finish the introduction.</p></noscript>
+      </section>
+      <section id="account-panel" class="entry-panel" aria-labelledby="account-heading" hidden>
+        <p class="entry-kicker">Getting started</p>
+        <h1 id="account-heading" tabindex="-1">Welcome to <em>Spotfix.</em></h1>
+        <p id="account-description" class="entry-description">Turn a neighborhood photo into a 311 report or a conversation. Choose how you’d like to begin.</p>
+        <div class="account-actions">
+          <div id="google-option">
+            <div id="google-button" class="google-slot" aria-label="Sign in with Google"></div>
+            <p id="google-note" class="entry-note" role="status"></p>
+            <button id="retry-google" type="button" class="inline-action" hidden>Retry Google sign-in</button>
+          </div>
+          <button id="choose-guest" type="button" class="action secondary">Continue as guest</button>
+          <button id="resume-member" type="button" class="action primary" hidden>Continue with this account</button>
+          <button id="change-account" type="button" class="inline-action" hidden>Change account</button>
+        </div>
+        <p id="guest-description" class="entry-note guest-description">Guests can explore field examples, sample reports, and sample forum threads.</p>
+        <details id="google-setup" class="google-setup" hidden>
+          <summary id="setup-label">Set up Google sign-in</summary>
+          <p>In <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener noreferrer">Google Auth Platform</a>, create a Web application client. Add this site under <strong>Authorized JavaScript origins</strong>.</p>
+          <div class="origin-row"><code id="setup-origin"></code><button type="button" class="inline-action" id="copy-origin">Copy origin</button></div>
+          <form id="config-form">
+            <label for="client-id">Public Web client ID</label>
+            <input id="client-id" name="clientId" type="text" maxlength="255" required autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="…apps.googleusercontent.com" aria-describedby="client-id-help">
+            <p id="client-id-help" class="entry-note">Use the client ID ending in .apps.googleusercontent.com. Keep the client secret in Google Cloud.</p>
+            <button type="submit" class="action primary compact">Save client ID</button>
+          </form>
+        </details>
+      </section>
+      <section id="report-panel" class="entry-panel" aria-labelledby="report-heading" hidden>
+        <p class="entry-kicker">The reporter</p>
+        <h1 id="report-heading" tabindex="-1">From photo to <em>311 report.</em></h1>
+        <p id="report-description" class="entry-description"></p>
+        <dl class="sample-details">
+          <div><dt>Example issue</dt><dd>Pothole</dd></div>
+          <div><dt>Observation</dt><dd>Rainwater is collecting in broken pavement at the edge of the road.</dd></div>
+        </dl>
+        <div class="step-actions"><button class="action secondary" id="back-to-account" type="button">Back</button><button class="action primary" id="to-board" type="button">Continue</button></div>
+      </section>
+      <section id="board-panel" class="entry-panel" aria-labelledby="board-heading" hidden>
+        <p class="entry-kicker">The neighborhood board</p>
+        <h1 id="board-heading" tabindex="-1">Photos start <em>conversations.</em></h1>
+        <p id="board-description" class="entry-description"></p>
+        <button id="preview-tour" class="inline-action tour-option" type="button">Take the guided board tour</button>
+        <form id="finish-form">
+          <div id="profile-fields" class="profile-fields" hidden>
+            <label for="display-name">Forum display name</label><input id="display-name" type="text" name="name" maxlength="48" autocomplete="nickname" placeholder="Your name or nickname">
+            <label for="neighborhood">Neighborhood <small>Optional</small></label><input id="neighborhood" type="text" name="area" maxlength="80" autocomplete="off" placeholder="e.g. Riverside">
+          </div>
+          <div class="step-actions"><button id="back-to-report" type="button" class="action secondary">Back</button><button id="finish" type="submit" class="action primary">Enter Spotfix</button></div>
+        </form>
+      </section>
+      <p id="action-feedback" class="feedback" role="status" aria-live="polite"></p>
+    </div>
+    <figure class="entry-art">
+      <img id="art-photo" src="/forum/assets/block-walk.webp" width="840" height="1050" fetchpriority="high" alt="A hand holds a phone over cracked pavement on a sunlit, tree-lined street.">
+      <figcaption><span id="art-context">Field example</span><span id="art-caption">Photographing a sidewalk issue</span><span id="sample-reply" class="sample-reply" hidden><small>Example reply</small>Is this lamp still dark after sunset?</span></figcaption>
+    </figure>
+  </main>
+  <template id="sample-board">
+    <article class="ft-preview entry-tour-card">
+      <header><strong>Neighborhood board</strong><span>Tour example</span></header>
+      <div class="tour-filters"><span data-preview="feed">All posts</span><span>Potholes</span><span data-preview="saved">Saved</span></div>
+      <figure data-preview="photo"><img src="/assets/photos/pothole.webp" alt=""><figcaption>New post · Choose a photo</figcaption></figure>
+      <div data-preview="caption" class="tour-caption"><small>Potholes</small><strong>After the rain on our block</strong><p>Water collects along the broken edge of the pavement.</p></div>
+      <div data-preview="replies" class="tour-reply"><small>Example reply</small><p>It was still flooded this morning.</p></div>
+      <div data-preview="share" class="tour-share"><strong>Share photo</strong><span>Facebook · Instagram · X · YouTube</span></div>
+    </article>
+  </template>
+</body>
+</html>

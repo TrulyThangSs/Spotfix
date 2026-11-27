@@ -1,0 +1,16 @@
+<!doctype html><html lang="en" data-member-checking><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f9f6"><meta name="description" content="Turn a photo of a neighborhood issue into a city-ready 311 maintenance report.">
+<title>Reporter · Spotfix</title><link rel="icon" type="image/svg+xml" href="/assets/mark.svg"><link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/workspace.css"><link rel="stylesheet" href="/map.css"><script type="module" src="/app.js"></script></head><body class="report-open">
+<a class="skip-link" href="#inspector">Skip to report editor</a>
+
+<section id="workspace" aria-label="Civic reporter workspace">
+<div id="map" aria-label="Street map"></div>
+<div class="map-header"><a class="brand map-brand" href="/" aria-label="Return to landing page"><img src="/assets/mark.svg" width="30" height="30" alt=""><span>Spotfix</span></a><button id="top-drafts" class="map-head-drafts"><i data-icon="folder"></i><span>My drafts</span></button><a class="map-head-drafts map-forum" href="/forum/" aria-label="Open the neighborhood forum"><i data-icon="forum"></i><span>Forum</span></a><button type="button" class="map-head-drafts map-signout" data-member-signout aria-label="Sign out" title="Sign out"><i data-icon="user"></i><span>Sign out</span></button></div>
+<div class="map-tools" aria-label="Map tools"><button id="new-report" title="New report" aria-label="New report"><i data-icon="plus"></i></button><button id="map-location" title="Use my current location" aria-label="Use my current location"><i data-icon="locate"></i></button><button id="map-layers" title="Map style" aria-label="Map style" aria-expanded="false"><i data-icon="layers"></i></button></div>
+<div id="layer-menu" class="float-menu" hidden><h3>Map style</h3><button data-layer="field">Field map <i data-icon="check"></i></button><button data-layer="street">Street map <i data-icon="check"></i></button></div>
+<div id="map-note" class="map-note" role="status" hidden></div>
+<aside id="inspector" tabindex="-1" class="inspector" aria-label="Report editor"><button id="sheet-toggle" class="sheet-toggle" aria-label="Collapse report panel" aria-expanded="true"><span></span></button><div id="panel"></div></aside>
+<button id="sheet-open" class="btn dark sheet-open" hidden><i data-icon="panel"></i> Show report</button>
+<div id="locate-instruction" class="pin-instruction" hidden><span><i data-icon="pin"></i> Tap the issue location on the map.</span><button id="cancel-pick">Cancel</button></div></section>
+<dialog id="info-dialog" class="info-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button class="icon-btn" id="dialog-close" aria-label="Close dialog"><i data-icon="x"></i></button></div><div id="dialog-content"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div></body></html>

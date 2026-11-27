@@ -1,0 +1,46 @@
+[
+  {
+    "id": "pothole",
+    "file": "pothole.webp",
+    "title": "Pothole in the street",
+    "author": "State Farm",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pothole_in_the_street.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modifications": "Landscape crop, web resizing where applicable, and WebP encoding. The image adaptation is offered under the same license.",
+    "alt": "A jagged, water-filled pothole in grey asphalt."
+  },
+  {
+    "id": "streetlight",
+    "file": "streetlight.webp",
+    "title": "Small HPS street lamp",
+    "author": "Bidgee",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_HPS_street_lamp.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "modifications": "Landscape crop, web resizing where applicable, and WebP encoding. The image adaptation is offered under the same license.",
+    "alt": "A pole-mounted streetlight with a wire guard in place of its outer cover."
+  },
+  {
+    "id": "dumping",
+    "file": "dumping.webp",
+    "title": "Criminal Offence",
+    "author": "Alan Stanton",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Criminal_Offence.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "modifications": "Landscape crop, web resizing where applicable, and WebP encoding. The image adaptation is offered under the same license.",
+    "alt": "Discarded furniture, boards, and bags piled beside a brick wall."
+  },
+  {
+    "id": "drain",
+    "file": "drain.webp",
+    "title": "Storm Drain Clogged - Mid-City New Orleans",
+    "author": "Bart Everson",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Storm_Drain_Clogged_-_Mid-City_New_Orleans.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modifications": "Landscape crop, web resizing where applicable, and WebP encoding. The image adaptation is offered under the same license.",
+    "alt": "Containers and natural debris against a storm drain in pooled water."
+  }
+]

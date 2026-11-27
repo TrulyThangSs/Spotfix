@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-member-checking>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f3">
+  <meta name="description" content="A neighborhood photo board for local observations, conversations and civic updates.">
+  <title>Neighborhood board · Spotfix</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/forum/forum.css">
+  <link rel="stylesheet" href="/forum/tour.css">
+  <link rel="stylesheet" href="/forum/board.css">
+  <link rel="stylesheet" href="/forum/share.css">
+  <script type="module" src="/forum/forum.js"></script>
+</head>
+<body class="forum-page">
+  <a href="#forum-main" class="skip-link">Skip to forum</a>
+  <header class="forum-head">
+    <div class="forum-head-inner">
+      <div class="forum-brand-row">
+        <a href="/" class="brand" aria-label="Spotfix home">
+          <img class="brand-mark" src="/assets/mark.svg" alt="" width="34" height="34">
+          <span class="brand-name">Spotfix</span>
+        </a>
+        <span class="forum-crumb">Forum</span>
+      </div>
+      <nav class="forum-head-actions" aria-label="Forum navigation">
+        <a class="fh-control" href="/reporter/"><i data-icon="camera"></i><span>Reporter</span></a>
+        <button id="replay-tour" type="button" class="fh-control" hidden><i data-icon="compass"></i><span>Board tour</span></button>
+        <button id="open-account" type="button" class="fh-account" aria-label="Account and profile" title="Account and profile" hidden><i data-icon="user"></i></button>
+      </nav>
+    </div>
+  </header>
+  <main id="forum-main" tabindex="-1">
+    <section id="board-loading" class="board-loading" aria-label="Neighborhood board">
+      <h1>Neighborhood board</h1>
+      <p id="loading-note" role="status">Opening the neighborhood board…</p>
+      <button id="board-retry" type="button" class="btn light" hidden>Try again</button>
+    </section>
+    <div id="board-root" hidden></div>
+  </main>
+  <div id="forum-status" role="status" aria-live="polite" hidden></div>
+  <dialog id="account-dialog" class="f-account-dialog" aria-labelledby="account-title">
+    <div class="f-dialog-heading"><h2 id="account-title">Your profile</h2><button class="f-close" type="button" aria-label="Close profile"><i data-icon="x"></i></button></div>
+    <form id="account-form">
+      <label for="account-name">Display name</label><input id="account-name" name="name" required maxlength="48" autocomplete="nickname">
+      <label for="account-area">Neighborhood <small>Optional</small></label><input id="account-area" name="area" maxlength="80" autocomplete="off">
+      <p class="f-form-error" role="alert"></p>
+      <button class="btn primary" type="submit">Save profile</button>
+    </form>
+    <nav class="f-profile-links" aria-label="Account options">
+      <a href="/forum/connections/">Publishing connections</a>
+      <button id="account-signout" type="button" data-member-signout>Sign out</button>
+    </nav>
+  </dialog>
+</body>
+</html>
