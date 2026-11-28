@@ -38,8 +38,8 @@ Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/). The Spotfix landing page 
 
 1. In Vercel, choose **Add New → Project** and import your **spotfix** GitHub repository.
 2. Keep **Root Directory** at the repository root and use the **Other** preset if prompted. The included configuration runs `npm ci`, builds with `npm run build:vercel`, and serves `dist/client`.
-3. Click **Deploy**. The landing page opens at your Vercel URL. **Open reporter**, **Forum**, and the demo links use the existing private Spotfix host by default.
-4. If you have your own Worker, set the Vercel environment variable `SPOTFIX_APP_ORIGIN` to its HTTPS origin and redeploy. Enter just the origin, such as `https://spotfix.example`. The build carries each app link's path, query, and section over to that host. [Vercel Git import](https://vercel.com/docs/getting-started-with-vercel/import) · [Project configuration](https://vercel.com/docs/project-configuration)
+3. Click **Deploy**. The landing page opens at your Vercel URL. **Open reporter**, **Forum**, and the demo links use the private Spotfix preview by default.
+4. To open the app with direct Google sign-in, set `SPOTFIX_APP_ORIGIN` in the existing Vercel project's **Settings → Environment Variables** to the HTTPS origin of your Worker, such as `https://spotfix.example`. Redeploy the project after saving. The build carries each app link's path, query, and section over to that host. [Vercel Git import](https://vercel.com/docs/getting-started-with-vercel/import) · [Environment variables](https://vercel.com/docs/environment-variables)
 
 ### Cloudflare Workers for the full app
 
@@ -61,9 +61,27 @@ Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/). The Spotfix landing page 
 
 4. Open the HTTPS URL printed by Wrangler. Try the guest walkthrough first. Your instance has its own database and photo bucket. Its landing page and guest examples are accessible by link, while posting and member threads require Google sign-in. [Worker assets](https://developers.cloudflare.com/workers/static-assets/binding/) · [D1 migrations](https://developers.cloudflare.com/d1/reference/migrations/) · [Wrangler commands](https://developers.cloudflare.com/workers/wrangler/commands/workers/)
 
-#### Enable Google sign-in
+#### Enable Google sign-in with Firebase
 
-1. In **Google Auth Platform**, set the app display name to **Spotfix**. Create an OAuth client with application type **Web application**.
+1. Open a project in the Firebase console and register a **Web** app named **Spotfix**. Copy the `projectId`, `appId`, and `apiKey` from its web app configuration. [Firebase project setup](https://firebase.google.com/docs/web/setup)
+2. In **Authentication → Sign-in method**, enable **Google**, select a project support email, and save. In **Authentication → Settings → Authorized domains**, add your Worker's hostname. Firebase manages the OAuth client for this flow. [Firebase Google sign-in](https://firebase.google.com/docs/auth/web/google-signin)
+3. In your Worker's **Settings → Variables and Secrets**, add a text variable named `FIREBASE_GOOGLE_CONFIG`. Paste a JSON object with the three values from step 1. [Worker environment variables](https://developers.cloudflare.com/workers/configuration/environment-variables/)
+
+   ```json
+   {
+     "projectId": "your-firebase-project",
+     "appId": "your-firebase-web-app-id",
+     "apiKey": "your-firebase-web-api-key"
+   }
+   ```
+
+4. Deploy the Worker. Open your existing Vercel landing page and choose **Open reporter → Continue with Google**. The Google account picker opens and Spotfix creates the member session after verifying the Firebase ID token. **Continue as guest** opens the sample walkthrough. [Firebase ID token verification](https://firebase.google.com/docs/auth/admin/verify-id-tokens)
+
+To test Firebase directly on your computer, add `localhost` to its authorized domains, set the same variable in your shell, and open `http://localhost:5173` after `npm run dev`.
+
+#### Use an existing Google OAuth client
+
+1. If you already manage a Web application OAuth client for Spotfix, open it in **Google Auth Platform**.
 2. Under **Authorized JavaScript origins**, add the exact HTTPS origin of your Worker or custom domain. For local Google testing, register `http://localhost` and `http://localhost:5173` and open the project at `http://localhost:5173`.
 3. Copy the Web client ID ending in `.apps.googleusercontent.com`. Run the command below and paste the ID into Wrangler's prompt.
 
@@ -71,7 +89,7 @@ Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/). The Spotfix landing page 
    npx --yes wrangler@4 secret put GOOGLE_SIGN_IN_CLIENT_ID
    ```
 
-4. Reload the deployed site, choose **Open reporter**, and select **Sign in with Google**. Follow your Google project's Audience settings for test access or production. The application verifies Google ID tokens on the server. It uses the Web client ID for sign-in. [Google Sign-In setup](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) · [Worker runtime secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
+4. Reload the deployed site, choose **Open reporter**, and select **Continue with Google**. Follow your Google project's Audience settings for test access or production. The application verifies Google ID tokens on the server. [Google Sign-In setup](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) · [Worker runtime secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 
 Direct publishing requires provider credentials. Keep them in Worker secrets or the signed-in **Publishing connections** settings. See the supported account types, callbacks, and setup steps in [Social publishing setup](docs/social-setup.md).
 

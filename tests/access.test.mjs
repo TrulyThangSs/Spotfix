@@ -16,24 +16,34 @@ const viewer = {id:'host-viewer', email:'neighbor@example.org'};
 const migrations = fileURLToPath(new URL('../drizzle/', import.meta.url));
 const signing = generateKeyPairSync('rsa', {modulusLength:2048});
 const publicKey = {...signing.publicKey.export({format:'jwk'}), kid:'test-key', alg:'RS256', use:'sig'};
+const firebaseSigning = generateKeyPairSync('rsa', {modulusLength:2048});
+const firebaseKey = {...firebaseSigning.publicKey.export({format:'jwk'}), kid:publicKey.kid, alg:'RS256', use:'sig'};
+const firebaseConfig = {projectId:'spotfix-test', apiKey:'AIza' + 'a'.repeat(35), appId:'1:123456789:web:abcdef'};
 const now = () => Math.floor(Date.now() / 1000);
 const digest = value => createHash('sha256').update(value).digest('hex');
 
 function token(nonce, fields = {}, header = {}) {
   const claims = {iss:'https://accounts.google.com', sub:'123456780000001', email:'resident@example.org', email_verified:true,
     aud:clientId, azp:clientId, nonce, iat:now(), exp:now()+3600, ...fields};
+  return signedToken(claims, signing.privateKey, header);
+}
+function signedToken(claims, key, header = {}) {
   const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
   const signed = encode({alg:'RS256',kid:publicKey.kid, ...header}) + '.' + encode(claims);
-  return signed + '.' + sign('RSA-SHA256', Buffer.from(signed), signing.privateKey).toString('base64url');
+  return signed + '.' + sign('RSA-SHA256', Buffer.from(signed), key).toString('base64url');
 }
 function cookieValue(response, kind) {
   return response.headers.getSetCookie().map(value => value.split(';')[0]).find(value => value.startsWith('__Host-snap311_' + kind + '='));
 }
 async function fixture(t, options = {}) {
   t.mock.method(globalThis, 'fetch', async (url, init) => {
-    assert.equal(url, 'https://www.googleapis.com/oauth2/v3/certs');
+    const keys = {
+      'https://www.googleapis.com/oauth2/v3/certs': publicKey,
+      'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com': firebaseKey
+    };
+    assert.ok(Object.hasOwn(keys, url));
     assert.equal(init.redirect, 'error');
-    return Response.json({keys:[publicKey]}, {headers:{'Cache-Control':'max-age=300'}});
+    return Response.json({keys:[keys[url]]}, {headers:{'Cache-Control':'max-age=300'}});
   });
   const directory = await mkdtemp(join(tmpdir(), 'spotfix-access-test-'));
   const storage = await localStorage(directory, migrations);
@@ -89,6 +99,43 @@ test('only the trusted private site owner can register a public Google client an
   s = await (await call('status')).json();
   assert.equal(s.googleClientId,nextClient); assert.equal(s.canConfigure,false);
   assert.equal((await call('config',{body:{clientId}})).status,409);
+});
+
+test('Firebase-managed Google sign-in needs only the Firebase web configuration and keeps the Google member', async t => {
+  const {call, env, signIn, advance, issue, db} = await fixture(t);
+  const member = await signIn(null);
+  await advance(member.cookie, null);
+  const complete = await call('complete', {host:null, cookie:member.cookie, body:{name:'Returning resident'}});
+  const account = await complete.json();
+  assert.equal(account.complete, true);
+  env.GOOGLE_SIGN_IN_CLIENT_ID = '';
+  env.FIREBASE_GOOGLE_CONFIG = JSON.stringify(firebaseConfig);
+  const state = await (await call('status', {host:null})).json();
+  assert.deepEqual(state.firebaseGoogle, {...firebaseConfig, authDomain:'spotfix-test.firebaseapp.com'});
+  assert.equal(state.googleClientId, null);
+  assert.equal((await call('status')).status, 200);
+  assert.equal((await call('config', {body:{clientId}})).status, 409);
+
+  const {cookie} = await issue(null);
+  const firebase = {sign_in_provider:'google.com', identities:{'google.com':['123456780000001']}};
+  const claims = {aud:firebaseConfig.projectId, iss:'https://securetoken.google.com/' + firebaseConfig.projectId,
+    sub:'firebase-user-id', email:'resident@example.org', email_verified:true,
+    auth_time:now(), iat:now(), exp:now()+3600, firebase};
+  const attempt = (values, key = firebaseSigning.privateKey) => call('google', {
+    host:null, cookie, body:{credential:signedToken({...claims,...values}, key)}
+  });
+  for (const values of [
+    {aud:'another-project'}, {iss:'https://accounts.google.com'}, {auth_time:now()-20}, {auth_time:now()+90},
+    {firebase:{...firebase, sign_in_provider:'password'}}, {firebase:{...firebase, tenant:'other'}},
+    {firebase:{...firebase, identities:{'google.com':[]}}}
+  ]) assert.equal((await attempt(values)).status, 401);
+  assert.equal((await attempt({}, signing.privateKey)).status, 401);
+  const responses = await Promise.all([attempt({}), attempt({})]);
+  assert.deepEqual(responses.map(r => r.status).sort(), [200,401]);
+  const recovered = await responses.find(r => r.ok).json();
+  assert.equal(recovered.accountKey, account.accountKey);
+  assert.equal(recovered.profile.name, 'Returning resident');
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM access_members').get().count, 1);
 });
 
 test('a guest must finish onboarding, stays read-only and is limited to this host identity and lifetime',async t=>{

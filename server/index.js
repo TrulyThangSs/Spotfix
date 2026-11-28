@@ -2,6 +2,7 @@ import { handleForum } from './forum.js';
 import { handleSocial } from './social.js';
 import { handleConnectionSettings, socialEnvironment } from './connection-settings.js';
 import { handleAccess, readAccess } from './access.js';
+import { firebaseGoogleConfig } from './google-id.js';
 
 const noStore = {'Cache-Control': 'private, no-store', 'Vary': 'Cookie', 'X-Content-Type-Options': 'nosniff'};
 const pages = new Map([
@@ -58,7 +59,7 @@ function bridgeTarget(url) {
   return target;
 }
 
-async function documentResponse(key, request, readDocument, useBridge) {
+async function documentResponse(key, request, readDocument, useBridge, env) {
   let html = await readDocument(key);
   if (!html) throw new Error('Missing site view.');
   // If a static host served the entry stub first, restore the canonical address
@@ -66,10 +67,14 @@ async function documentResponse(key, request, readDocument, useBridge) {
   if (useBridge) html = html.replace(/<head>/i, '<head><script src="/entry/address.js"></script>');
   const headers = {...noStore, 'Content-Type': 'text/html; charset=utf-8', 'Referrer-Policy': 'strict-origin-when-cross-origin'};
   if (key === 'welcome') {
+    const firebase = firebaseGoogleConfig(env);
+    const scripts = firebase ? ' https://www.gstatic.com/firebasejs/ https://apis.google.com' : '';
+    const frame = firebase ? ' https://' + firebase.authDomain : '';
+    const connections = firebase ? ' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com' : '';
     headers['Cross-Origin-Opener-Policy'] = 'same-origin-allow-popups';
     headers['Content-Security-Policy'] = [
-      "default-src 'self'", "script-src 'self' https://accounts.google.com/gsi/client",
-      "frame-src https://accounts.google.com/gsi/", "connect-src 'self' https://accounts.google.com/gsi/",
+      "default-src 'self'", "script-src 'self' https://accounts.google.com/gsi/client" + scripts,
+      "frame-src https://accounts.google.com/gsi/" + frame, "connect-src 'self' https://accounts.google.com/gsi/" + connections,
       "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
       "img-src 'self' data: https://accounts.google.com", "font-src 'self'", "object-src 'none'",
       "base-uri 'none'", "form-action 'self'"
@@ -115,7 +120,7 @@ export async function route(request, env, host, readDocument) {
     if (!page && bridge && directories.has(target.pathname)) page = pages.get(target.pathname + '/');
     if (bridge && !page) return notFound();
     if (page && !read) return problem(405, 'method_not_allowed', 'Open this page with a link.');
-    if (page === 'home' || page === 'welcome') return await documentResponse(page, request, readDocument, bridge);
+    if (page === 'home' || page === 'welcome') return await documentResponse(page, request, readDocument, bridge, env);
 
     const access = await readAccess(request, env, host);
     const member = access?.complete && access.role === 'member';
@@ -123,7 +128,7 @@ export async function route(request, env, host, readDocument) {
       if (!access?.complete) page = 'welcome';
       else if (access.role === 'guest') page = 'guest';
       else if (page === 'guest') return redirect(new URL('/', url));
-      return await documentResponse(page, request, readDocument, bridge);
+      return await documentResponse(page, request, readDocument, bridge, env);
     }
 
     if (path.startsWith('/api/forum/') || path.startsWith('/api/social/')) {

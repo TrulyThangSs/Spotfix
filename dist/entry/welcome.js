@@ -60,6 +60,7 @@ let googleAttempt = 0;
 let googleSize = null;
 let buttonCheck = 0;
 let sdkPromise = null;
+let firebasePopup = null;
 let nameEdited = false;
 
 async function api(endpoint, method = 'GET', body) {
@@ -152,19 +153,51 @@ function googleFailure(message) {
   get('retry-google').hidden = false;
 }
 
-async function verifyGoogle(result, attempt) {
+async function verifyGoogle(readCredential, attempt) {
   if (busy || phase !== 'account' || googleAttempt !== attempt) return;
-  if (!result?.credential) { googleFailure('Google did not return a sign-in credential. You can try again.'); return; }
   setBusy(true);
-  get('google-note').textContent = 'Verifying your Google account…';
   try {
-    access = await updatedStatus(await api('google', 'POST', {credential: result.credential}));
+    const credential = await readCredential();
+    if (!credential) throw new Error('Google did not return a sign-in credential. Please try again.');
+    get('google-note').textContent = 'Verifying your Google account…';
+    access = await updatedStatus(await api('google', 'POST', {credential}));
     if (access.role !== 'member') throw new Error('Google sign-in did not finish. Please try again.');
     nameEdited = false;
     showAccess(true);
   } catch (error) {
-    googleFailure(error.message || 'Google sign-in expired. Retry to start a new sign-in.');
+    if (error.code === 'auth/popup-closed-by-user') {
+      get('google-note').textContent = 'The Google window was closed. Select Continue with Google to try again.';
+    } else if (error.code === 'auth/popup-blocked') {
+      get('google-note').textContent = 'Allow pop-ups for Spotfix and select Continue with Google again.';
+    } else {
+      googleFailure(error.code?.startsWith('auth/') ? 'Google sign-in is unavailable. Retry or continue as a guest.' :
+        error.message || 'Google sign-in expired. Retry to start a new sign-in.');
+    }
   } finally { setBusy(false); }
+}
+
+async function firebaseGooglePopup(config) {
+  const [appSdk, authSdk] = await Promise.all([
+    import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js')
+  ]);
+  const auth = authSdk.initializeAuth(appSdk.initializeApp(config), {
+    persistence: authSdk.inMemoryPersistence,
+    popupRedirectResolver: authSdk.browserPopupRedirectResolver
+  });
+  const provider = new authSdk.GoogleAuthProvider();
+  provider.setCustomParameters({prompt: 'select_account'});
+  await auth.authStateReady();
+  return async () => {
+    // Start the browser challenge without waiting before opening the OAuth popup.
+    const challenge = api('challenge', 'POST').then(() => null, error => error);
+    const result = await authSdk.signInWithPopup(auth, provider);
+    try {
+      const error = await challenge;
+      if (error) throw error;
+      return await result.user.getIdToken();
+    } finally { await authSdk.signOut(auth).catch(() => {}); }
+  };
 }
 
 async function startGoogle() {
@@ -174,7 +207,7 @@ async function startGoogle() {
   const note = get('google-note');
   slot.replaceChildren();
   get('retry-google').hidden = true;
-  if (!access.googleClientId) {
+  if (!access.googleClientId && !access.firebaseGoogle) {
     const unavailable = document.createElement('button');
     unavailable.type = 'button';
     unavailable.disabled = true;
@@ -186,12 +219,29 @@ async function startGoogle() {
   }
   note.textContent = 'Loading Google sign-in…';
   try {
+    if (access.firebaseGoogle) {
+      firebasePopup ??= firebaseGooglePopup(access.firebaseGoogle).catch(error => {
+        firebasePopup = null;
+        throw error;
+      });
+      const open = await firebasePopup;
+      if (attempt !== googleAttempt || phase !== 'account') return;
+      const button = get('firebase-google-button').content.firstElementChild.cloneNode(true);
+      button.onclick = () => {
+        if (busy) return;
+        note.textContent = 'Opening Google sign-in…';
+        void verifyGoogle(open, attempt);
+      };
+      slot.append(button);
+      note.textContent = '';
+      return;
+    }
     const [google, challenge] = await Promise.all([googleLibrary(), api('challenge', 'POST')]);
     if (attempt !== googleAttempt || phase !== 'account') return;
     if (!challenge.nonce) throw new Error('A sign-in request could not be started. Please retry.');
     google.initialize({
       client_id: access.googleClientId, nonce: challenge.nonce, ux_mode: 'popup', auto_select: false,
-      button_auto_select: false, use_fedcm_for_button: true, callback: result => verifyGoogle(result, attempt)
+      button_auto_select: false, use_fedcm_for_button: true, callback: result => verifyGoogle(() => result?.credential, attempt)
     });
     let width = 0;
     function drawButton() {

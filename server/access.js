@@ -1,7 +1,8 @@
-import { GoogleTokenError, verifyGoogleCredential } from './google-id.js';
+import { firebaseGoogleConfig, GoogleTokenError, verifyFirebaseGoogleCredential, verifyGoogleCredential } from './google-id.js';
 
 const prefix = '/api/access/';
 const day = 86400;
+const challengeLifetime = 600;
 const seconds = () => Math.floor(Date.now() / 1000);
 const encoder = new TextEncoder();
 const clientPattern = /^\d+(?:-[A-Za-z0-9_-]+)?\.apps\.googleusercontent\.com$/;
@@ -55,10 +56,11 @@ async function clientId(env) {
   const row = await env.DB.prepare('SELECT client_id FROM access_login_config WHERE id=1').first();
   return validClient(row?.client_id) ? row.client_id : null;
 }
-async function requireClient(env) {
-  const id = await clientId(env);
+async function requireProvider(env) {
+  const firebase = firebaseGoogleConfig(env);
+  const id = firebase ? 'firebase:' + firebase.projectId : await clientId(env);
   if (!id) throw new AccessError(503, 'The site owner needs to configure Google sign-in. Guest access is available.');
-  return id;
+  return {id, firebase};
 }
 async function sessionByHash(env, host, sessionHash) {
   if (!sessionHash) return null;
@@ -77,13 +79,14 @@ export async function readAccess(request, env, host) {
   return sessionByHash(env, host, await cookieHash(request, 'session'));
 }
 async function status(env, host, session) {
-  const [id, owner] = await Promise.all([clientId(env), isOwner(env, host)]);
+  const firebase = firebaseGoogleConfig(env);
+  const [id, owner] = await Promise.all([firebase ? null : clientId(env), isOwner(env, host)]);
   const completedMember = session?.role === 'member' && session.complete;
   return {role: session?.role || 'none', complete: session?.complete || false, profile: session?.profile || null,
     introStage: session && !session.complete ? session.introStage : null,
     accountKey: completedMember ? await hash('snap311-device-account:v1\n' + session.memberId) : null,
     canImportDeviceDrafts: Boolean(completedMember && owner && session.memberId === hostId(host)),
-    googleClientId: id, canConfigure: owner && !env.GOOGLE_SIGN_IN_CLIENT_ID};
+    googleClientId: id, firebaseGoogle: firebase, canConfigure: owner && !firebase && !env.GOOGLE_SIGN_IN_CLIENT_ID};
 }
 async function jsonBody(request, optional = false) {
   const limit = 16384;
@@ -129,24 +132,26 @@ async function startGuest(request, env, host) {
   return json(await status(env, host, session), 200, [cookie(request, 'session', token, 7 * day)]);
 }
 async function challenge(request, env, host) {
-  const id = await requireClient(env), now = seconds();
+  const {id} = await requireProvider(env), now = seconds();
   const token = randomToken(), nonce = randomToken();
   const [old, current] = await Promise.all([cookieHash(request, 'login'), hash(token)]);
   await env.DB.batch([
     stmt(env.DB, 'DELETE FROM access_login_challenges WHERE expires_at<=? OR (token_hash=? AND host_id=?)', now, old, hostId(host)),
     stmt(env.DB, 'INSERT INTO access_login_challenges(token_hash,host_id,client_id,nonce,expires_at) VALUES(?,?,?,?,?)',
-      current, hostId(host), id, nonce, now + 600)
+      current, hostId(host), id, nonce, now + challengeLifetime)
   ]);
-  return json({nonce}, 200, [cookie(request, 'login', token, 600)]);
+  return json({nonce}, 200, [cookie(request, 'login', token, challengeLifetime)]);
 }
 async function googleSignIn(request, env, host, input) {
-  const [id, ticket, old] = await Promise.all([requireClient(env), cookieHash(request, 'login'), cookieHash(request, 'session')]);
+  const [{id, firebase}, ticket, old] = await Promise.all([requireProvider(env), cookieHash(request, 'login'), cookieHash(request, 'session')]);
   const db = env.DB, outer = hostId(host);
   if (!ticket) challengeExpired();
-  const pending = await stmt(db, 'SELECT nonce FROM access_login_challenges WHERE token_hash=? AND host_id=? AND client_id=? AND expires_at>? AND claim IS NULL',
+  const pending = await stmt(db, 'SELECT nonce, expires_at FROM access_login_challenges WHERE token_hash=? AND host_id=? AND client_id=? AND expires_at>? AND claim IS NULL',
     ticket, outer, id, seconds()).first();
   if (!pending) challengeExpired();
-  const identity = await verifyGoogleCredential(input.credential, id, pending.nonce);
+  const identity = firebase
+    ? await verifyFirebaseGoogleCredential(input.credential, firebase.projectId, pending.expires_at - challengeLifetime)
+    : await verifyGoogleCredential(input.credential, id, pending.nonce);
   const token = randomToken(), sessionHash = await hash(token), now = seconds();
   const claim = crypto.randomUUID(), subject = identity.subject;
   const claimed = 'EXISTS (SELECT 1 FROM access_login_challenges WHERE token_hash=? AND claim=?)';
@@ -213,7 +218,7 @@ async function signOut(request, env, host) {
 }
 async function configure(request, env, host, input) {
   if (!await isOwner(env, host)) throw new AccessError(403, 'Only the private site owner can configure Google sign-in.');
-  if (env.GOOGLE_SIGN_IN_CLIENT_ID) throw new AccessError(409, 'Google sign-in is managed in this site’s runtime settings.');
+  if (env.GOOGLE_SIGN_IN_CLIENT_ID || firebaseGoogleConfig(env)) throw new AccessError(409, 'Google sign-in is managed in this site’s runtime settings.');
   const id = typeof input.clientId === 'string' ? input.clientId.trim() : '';
   if (!validClient(id)) throw new AccessError(400, 'Enter a Google Web client ID ending in .apps.googleusercontent.com.');
   await env.DB.batch([

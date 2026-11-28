@@ -103,6 +103,24 @@ test('every app document serves only onboarding to a new visitor and a pending g
   assert.equal((await call(env, '/api/access/open?next=%2Fdrafts%2Findex.html')).headers.get('Location'), origin + '/reporter/#drafts');
 });
 
+test('welcome allows the configured Firebase sign-in popup and keeps Google-only sign-in copy', async t => {
+  const env = await fixture(t);
+  const before = await call(env, '/reporter/');
+  assert.doesNotMatch(before.headers.get('Content-Security-Policy'), /firebase|identitytoolkit/);
+  env.FIREBASE_GOOGLE_CONFIG = JSON.stringify({
+    projectId:'spotfix-test', apiKey:'AIza' + 'a'.repeat(35), appId:'1:123456789:web:abcdef'
+  });
+  const response = await call(env, '/reporter/');
+  const policy = response.headers.get('Content-Security-Policy');
+  assert.match(policy, /https:\/\/www\.gstatic\.com\/firebasejs\//);
+  assert.match(policy, /https:\/\/spotfix-test\.firebaseapp\.com/);
+  assert.match(policy, /https:\/\/identitytoolkit\.googleapis\.com/);
+  assert.equal(response.headers.get('Cross-Origin-Opener-Policy'), 'same-origin-allow-popups');
+  const html = await response.text();
+  assert.match(html, /Continue with Google/);
+  assert.doesNotMatch(html, /Continue with ChatGPT/);
+});
+
 test('a completed guest can read only the sample views and their assets', async t => {
   const env = await fixture(t);
   const guest = await call(env, '/api/access/guest', '', {method:'POST'});

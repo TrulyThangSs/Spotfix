@@ -71,6 +71,9 @@ a { color: var(--purple); text-underline-offset: .2em; }
 .secondary { background: transparent; border-color: #c4bec8; }
 .secondary:hover:not(:disabled) { border-color: #8e819c; background: #eeebf1; }
 .action:disabled { opacity: .58; }
+.action.firebase-google { gap: 12px; border-color: #747775; background: #fff; color: #1f1f1f; font: 500 .875rem/1.25 "Google Sans", Roboto, Arial, sans-serif; letter-spacing: .01em; }
+.firebase-google:hover { background: #f2f6fc; }
+.firebase-google svg { flex: none; }
 .inline-action { display: inline-flex; align-items: center; justify-content: flex-start; width: fit-content; min-height: 38px; border: 0; padding: .32rem 0; background: transparent; color: #553576; font-size: .94rem; font-weight: 550; text-decoration: underline; text-underline-offset: .24em; }
 .google-setup { max-width: 29rem; border-top: 1px solid var(--line); margin-top: 1.35rem; padding-top: .5rem; }
 .google-setup summary { width: fit-content; padding: .46rem 0; color: #50465b; cursor: pointer; font-size: .94rem; font-weight: 570; }

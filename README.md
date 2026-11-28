@@ -4,9 +4,9 @@ A mobile-first civic issue reporter for the **Community Impact** track. Photogra
 
 ## Try the project
 
-Open the private preview with its owner ChatGPT account to see the original animated landing page. Explore its four cards, **How it works**, and the **Issue guide** freely. The first time you open the reporter, try a demo, open drafts, or enter the forum or publishing settings, you can **Continue with Google** or **Continue as guest**. Onboarding introduces a sample report and a neighborhood thread, with an optional six-step guided board tour. Afterward, your original link opens in member or guest mode.
+Explore the four cards, **How it works**, and the **Issue guide** on the landing page. The first time you open the reporter, try a demo, open drafts, or enter the forum or publishing settings, you can **Continue with Google** or **Continue as guest** on the standalone app. Onboarding introduces a sample report and a neighborhood thread, with an optional six-step guided board tour. Afterward, your original link opens in member or guest mode.
 
-The owner can open **Set up Google sign-in** on the welcome screen, register the displayed origin in Google Auth Platform, and save the public Web client ID. The owner can revisit this panel at `/welcome/?setup=1`. Member sign-in becomes available once Google recognizes that origin and client. Guests can open four sample tickets and threads immediately after their introduction. Creating reports and drafts, reading member posts, replying, saving, and connecting a publishing account require Google sign-in.
+Project owners can enable Google in Firebase Authentication and configure the app host with the Firebase web settings. Guests can open four sample tickets and threads immediately after their introduction. Creating reports and drafts, reading member posts, replying, saving, and connecting a publishing account require Google sign-in. [Google sign-in setup](DEPLOY.md#enable-google-sign-in-with-firebase)
 
 Select one of the four colored cards on the cover to explore a step. **Capture** opens photo intake. Under **Classify**, choose **Run the sample scan** to see what the on-device model finds in a pothole photo. **Locate** opens the sample map for pin placement, and **Send** opens the finished sample ticket. Swipe the preview or use the left and right arrow keys to switch cards. Choose **All cards** or press Escape to return to the ribbon.
 
@@ -23,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-Open the local preview, select **Open reporter**, and choose **Continue as guest**. The local server uses SQLite and disk-based photo storage. To test member accounts locally, register the localhost origin with Google and supply its Web client ID in `GOOGLE_SIGN_IN_CLIENT_ID` when starting the server. [Local preview](http://127.0.0.1:5173)
+Open the local preview, select **Open reporter**, and choose **Continue as guest**. The local server uses SQLite and disk-based photo storage. To test member accounts locally, authorize `localhost` in Firebase and set `FIREBASE_GOOGLE_CONFIG` when starting the server. [Local preview](http://127.0.0.1:5173) · [Firebase configuration](DEPLOY.md#enable-google-sign-in-with-firebase)
 
 ```sh
 npm test
